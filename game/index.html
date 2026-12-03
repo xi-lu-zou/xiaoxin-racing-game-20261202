@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Sunset Coast Grand Prix: an original offline top-down racing game. 3 laps, 4 cars, one coastal circuit.">
+<title>Sunset Coast Grand Prix — Racing Game</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="game" width="1280" height="720"></canvas>
+  <div id="hud">
+    <div class="hud-left">
+      <div class="hud-title">SUNSET COAST GRAND PRIX</div>
+      <div class="hud-row"><span class="hud-label">LAP</span><span id="hud-lap" class="hud-big">1/3</span></div>
+      <div class="hud-row"><span class="hud-label">POS</span><span id="hud-pos" class="hud-big">4th</span></div>
+    </div>
+    <div class="hud-right">
+      <div class="hud-row"><span class="hud-label">TIME</span><span id="hud-time" class="hud-med">0:00.0</span></div>
+      <div class="hud-row"><span class="hud-label">BEST LAP</span><span id="hud-best" class="hud-med">--:--.-</span></div>
+      <div class="hud-row"><span class="hud-label">LAST LAP</span><span id="hud-last" class="hud-med">--:--.-</span></div>
+    </div>
+    <div id="speedo">
+      <div id="hud-speed">0</div>
+      <div class="hud-label">KM/H</div>
+    </div>
+    <canvas id="minimap" width="220" height="150"></canvas>
+    <div id="banner"></div>
+    <div id="toast"></div>
+  </div>
+  <div id="menu">
+    <h1>SUNSET COAST<br>GRAND PRIX</h1>
+    <p class="tagline">3 laps around the coast. Beat the three rivals. Don't kiss the sand.</p>
+    <button id="btn-start">START RACE</button>
+    <div class="controls">
+      <span><b>W / &uarr;</b> accelerate</span>
+      <span><b>S / &darr;</b> brake &amp; reverse</span>
+      <span><b>A D / &larr; &rarr;</b> steer</span>
+      <span><b>Space</b> handbrake</span>
+      <span><b>R</b> reset car</span>
+      <span><b>P</b> pause &nbsp; <b>M</b> sound</span>
+    </div>
+    <p class="fine">Offline game &middot; no network &middot; keyboard &amp; mouse</p>
+  </div>
+  <div id="finish" hidden>
+    <h1 id="finish-title">RACE COMPLETE</h1>
+    <p id="finish-detail"></p>
+    <button id="btn-again">RACE AGAIN</button>
+  </div>
+</div>
+<script src="src/track.js"></script>
+<script src="src/physics.js"></script>
+<script src="src/ai.js"></script>
+<script src="src/audio.js"></script>
+<script src="src/render.js"></script>
+<script src="src/game.js"></script>
+</body>
+</html>
